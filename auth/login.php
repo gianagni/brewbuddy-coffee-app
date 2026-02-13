@@ -1,0 +1,43 @@
+<?php session_start(); ?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BrewBuddy</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="back-btn-container">
+            <a href="../welcome.php" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        </div>
+        <div class="login-header">
+            <img src="../assets/img/logo.png" alt="BrewBuddy" class="logo-small">
+            <h2 style="font-size: 24px; color: #1e3932; font-weight: 700;">Welcome Back!</h2>
+            <p style="color: #888; font-size: 14px;">Silakan login untuk ngopi.</p>
+        </div>
+        <div class="auth-form">
+            <?php if(isset($_SESSION['error'])): ?>
+                <div class="alert-error"><?= $_SESSION['error']; unset($_SESSION['error']); ?></div>
+            <?php endif; ?>
+            <form action="../actions/auth_login.php" method="POST">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-control" placeholder="buddy@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <a href="#" class="forgot-link">Forgot Password?</a>
+                <button type="submit" name="login" class="btn-primary">Sign In</button>
+            </form>
+        </div>
+        <div class="auth-footer">
+            Don't have an account? <a href="register.php" class="link-highlight">Sign Up</a>
+        </div>
+    </div>
+</body>
+</html>
